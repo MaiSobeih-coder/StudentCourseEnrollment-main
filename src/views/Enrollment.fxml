@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.EnrollmentController">
+
+    <left>
+        <VBox spacing="15" styleClass="sidebar" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 2);">
+            
+            <Label text="📚 Student Enrollment" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+            <Separator />
+            
+            <Label text="STUDENT" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" />
+            <ComboBox fx:id="studentCombo" promptText="Select a student..." style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 6; -fx-padding: 6;" prefWidth="220" />
+            
+            <Label text="COURSE" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" />
+            <ComboBox fx:id="courseCombo" promptText="Select a course..." style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 6; -fx-padding: 6;" prefWidth="220" />
+            
+            <Label text="ENROLLMENT DATE" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" />
+            <DatePicker fx:id="datePicker" style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 6;" prefWidth="220" />
+            
+            <Separator />
+            
+            <Label text="ACTIONS" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" />
+            <HBox spacing="8">
+                <Button onAction="#handleView" text="View" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 15; -fx-background-radius: 6;" />
+                <Button onAction="#handleAdd" text="Add" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 15; -fx-background-radius: 6;" />
+                <Button onAction="#handleUpdate" text="Update" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 15; -fx-background-radius: 6;" />
+                <Button onAction="#handleDelete" text="Delete" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 15; -fx-background-radius: 6;" />
+            </HBox>
+            
+            <Button onAction="#handleClear" text="Clear Form" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 15; -fx-background-radius: 6;" />
+            
+            <Separator />
+            
+            <Label text="QUICK SEARCH" style="-fx-text-fill: #7f8c8d; -fx-font-weight: bold;" />
+            <HBox spacing="8">
+                <TextField fx:id="searchField" promptText="Search by student/course name..." HBox.hgrow="ALWAYS" style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 6; -fx-padding: 6;" />
+                <Button onAction="#handleSearch" text="🔍 Search" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 12; -fx-background-radius: 6;" />
+            </HBox>
+            
+            <Separator />
+            
+            <Label fx:id="statusLabel" style="-fx-text-fill: #27ae60; -fx-font-size: 11px;" />
+        </VBox>
+    </left>
+    
+    <center>
+        <StackPane style="-fx-background-color: #f0f2f5; -fx-padding: 20;">
+            <TableView fx:id="tableView" VBox.vgrow="ALWAYS" style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 10;">
+                <columns>
+                    <TableColumn fx:id="colId" text="ENROLLMENT ID" prefWidth="100"/>
+                    <TableColumn fx:id="colStudentId" text="STUDENT ID" prefWidth="80"/>
+                    <TableColumn fx:id="colStudentName" text="STUDENT NAME" prefWidth="180"/>
+                    <TableColumn fx:id="colCourseId" text="COURSE ID" prefWidth="80"/>
+                    <TableColumn fx:id="colCourseName" text="COURSE NAME" prefWidth="200"/>
+                    <TableColumn fx:id="colDate" text="ENROLLMENT DATE" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </StackPane>
+    </center>
+    
+    <bottom>
+        <VBox alignment="CENTER" style="-fx-background-color: #2c3e50; -fx-padding: 12;">
+            <Label text="Mai Ismail Sobeih | ID: 220222615 | Programming III Lab" style="-fx-text-fill: #95a5a6; -fx-font-size: 12px;" />
+        </VBox>
+    </bottom>
+</BorderPane>
